@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haqqek — Chat</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="chat-layout">
+        <!-- ── Sidebar: historique des conversations ── -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>⚖️ Haqqek</h2>
+                <button class="btn btn-small" id="btn-new-conv" title="Nouvelle conversation">+ Nouveau</button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="search-conv" placeholder="Rechercher une conversation...">
+            </div>
+            <ul class="conversation-list" id="conversation-list">
+                <!-- Filled dynamically -->
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn-small btn-secondary" id="btn-profil">👤 Profil</button>
+                <button class="btn btn-small btn-danger" id="btn-logout">Déconnexion</button>
+            </div>
+        </aside>
+
+        <!-- ── Main chat area ── -->
+        <main class="chat-main">
+            <div class="chat-header" id="chat-header">
+                <button class="btn-toggle-sidebar" id="btn-toggle-sidebar">☰</button>
+                <h3 id="current-conv-title">Sélectionnez une conversation</h3>
+            </div>
+
+            <div class="chat-messages" id="chat-messages">
+                <div class="empty-state" id="empty-state">
+                    <p>👋 Bienvenue sur Haqqek</p>
+                    <p>Créez une nouvelle conversation ou sélectionnez-en une pour commencer.</p>
+                </div>
+            </div>
+
+            <div class="chat-input-area" id="chat-input-area" style="display:none;">
+                <form id="message-form">
+                    <input type="text" id="message-input" placeholder="Posez votre question juridique..." autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="btn-send">Envoyer</button>
+                </form>
+                <p class="disclaimer">⚠️ Haqqek fournit des informations, pas des conseils juridiques.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- ── Modal: profil ── -->
+    <div class="modal-overlay" id="modal-profil" style="display:none;">
+        <div class="modal">
+            <h3>Mon profil</h3>
+            <form id="profil-form">
+                <div class="form-group">
+                    <label for="profil-nom">Nom</label>
+                    <input type="text" id="profil-nom">
+                </div>
+                <div class="form-group">
+                    <label for="profil-email">Email</label>
+                    <input type="email" id="profil-email">
+                </div>
+                <div id="profil-error" class="error-message" style="display:none;"></div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" id="btn-close-profil">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ── Modal: renommer conversation ── -->
+    <div class="modal-overlay" id="modal-rename" style="display:none;">
+        <div class="modal">
+            <h3>Renommer la conversation</h3>
+            <form id="rename-form">
+                <div class="form-group">
+                    <input type="text" id="rename-input" required minlength="1" maxlength="255">
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Renommer</button>
+                    <button type="button" class="btn btn-secondary" id="btn-close-rename">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>
