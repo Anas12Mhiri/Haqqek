@@ -14,7 +14,7 @@ from fastapi import UploadFile
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from backend.app.models import Document, Passage
+from backend.app.models import Document, Passage, SourceMessage
 from backend.rag.embeddings.embedding_model import embed_passages
 from backend.rag.ingestion.pdf_extractor import extraire_passages
 from backend.rag.ingestion.text_chunker import decouper
@@ -148,6 +148,10 @@ def lister_passages(db: Session, doc_id: int, skip: int, limit: int) -> list[Pas
 def supprimer_document(db: Session, doc_id: int) -> None:
     doc = consulter_document(db, doc_id)
     chemin = doc.chemin_fichier
+    # Les sources du chat (SOURCE_MESSAGE) qui citent ses passages sont supprimées, comme le prévoit
+    # le ondelete="CASCADE" de models.py (sinon SQLAlchemy tente de vider leur clé primaire et échoue).
+    ids_passages = db.query(Passage.id).filter(Passage.document_id == doc_id)
+    db.query(SourceMessage).filter(SourceMessage.passage_id.in_(ids_passages)).delete(synchronize_session=False)
     db.delete(doc)  # supprime aussi ses passages (cascade)
     db.commit()
     # F02 : retirer ses vecteurs. Après le commit : si ChromaDB échoue, il ne reste que des

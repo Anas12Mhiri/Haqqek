@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haqqek : source</title>
+  <link rel="stylesheet" href="css/documents.css">
+</head>
+<body>
+  <header>
+    <span class="logo">Haqqek</span>
+    <nav>
+      <a href="documents.html">Documents</a>
+      <a href="search.html">Recherche</a>
+    </nav>
+  </header>
+
+  <!-- Fiche d'une source : source.html?id=<passage_id>. Le chatbot (Omar) peut y renvoyer. -->
+  <main>
+    <a href="javascript:history.back()" class="retour">← Retour</a>
+    <div id="message" class="message" hidden></div>
+
+    <section class="carte" id="fiche" hidden>
+      <h1 id="article"></h1>
+      <dl class="infos">
+        <dt>Texte</dt><dd><a id="lien-document"></a></dd>
+        <dt>Date de publication</dt><dd id="date"></dd>
+        <dt>Source</dt><dd id="source"></dd>
+        <dt>Page du PDF</dt><dd id="page"></dd>
+      </dl>
+    </section>
+
+    <section class="carte" id="bloc-texte" hidden>
+      <h2>Texte de l'article</h2>
+      <div class="article"><p id="texte"></p></div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/source.js"></script>
+</body>
+</html>

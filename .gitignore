@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/uploads/
+backend/chroma_data/
+debug.log
+*.log
+.env
+.venv/
+venv/
+.vscode/

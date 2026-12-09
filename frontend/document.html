@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haqqek : document</title>
+  <link rel="stylesheet" href="css/documents.css">
+</head>
+<body>
+  <header>
+    <span class="logo">Haqqek</span>
+    <nav>
+      <a href="documents.html" class="actif">Documents</a>
+      <a href="search.html">Recherche</a>
+    </nav>
+  </header>
+
+  <main>
+    <a href="documents.html" class="retour">← Tous les documents</a>
+    <div id="message" class="message" hidden></div>
+
+    <section class="carte" id="fiche" hidden>
+      <h1 id="titre"></h1>
+      <dl class="infos">
+        <dt>Type</dt><dd id="info-type"></dd>
+        <dt>Numéro</dt><dd id="info-numero"></dd>
+        <dt>Date de publication</dt><dd id="info-date"></dd>
+        <dt>Source</dt><dd id="info-source"></dd>
+        <dt>Articles en vigueur</dt><dd id="info-nb"></dd>
+        <dt>Statut</dt><dd id="info-statut"></dd>
+      </dl>
+    </section>
+
+    <section class="carte" id="bloc-articles" hidden>
+      <h2>Articles</h2>
+      <div class="barre-filtre">
+        <input type="search" id="filtre" placeholder="Filtrer : numéro d'article (ex. 14 bis) ou mot du texte">
+        <span class="compteur" id="compteur"></span>
+      </div>
+      <div id="articles"></div>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/document.js"></script>
+</body>
+</html>

@@ -1,4 +1,6 @@
 """F02 : recherche sémantique des passages (utilisée par /search et par le chatbot)."""
+from datetime import datetime
+
 from sqlalchemy.orm import Session
 
 from backend.app.models import Passage
@@ -45,7 +47,7 @@ def rechercher(db: Session, question: str, k: int = 5, seuil: float = SEUIL_PAR_
             "document": d.titre,
             "numero_article": p.numero_article,
             "page": p.page,
-            "date": d.date_publication.date() if d.date_publication else None,  # DateTime en base -> date
+            "date": d.date_publication.date() if isinstance(d.date_publication, datetime) else d.date_publication,
             "source": d.source,
             "texte": p.texte,  # l'article entier, même si seul un morceau a été trouvé
             "score": round(score, 4),

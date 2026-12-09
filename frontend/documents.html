@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haqqek : documents juridiques</title>
+  <link rel="stylesheet" href="css/documents.css">
+</head>
+<body>
+  <header>
+    <span class="logo">Haqqek</span>
+    <nav>
+      <a href="documents.html" class="actif">Documents</a>
+      <a href="search.html">Recherche</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Documents juridiques</h1>
+
+    <section class="carte" id="bloc-connexion" hidden>
+      <h2>Connexion administrateur</h2>
+      <p class="aide">L'import et la suppression des documents sont réservés aux administrateurs.</p>
+      <form id="form-connexion">
+        <div class="grille">
+          <div class="champ">
+            <label for="email">Email <span class="obligatoire">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="username">
+          </div>
+          <div class="champ">
+            <label for="mot_de_passe">Mot de passe <span class="obligatoire">*</span></label>
+            <input type="password" id="mot_de_passe" name="mot_de_passe" required autocomplete="current-password">
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="bouton-connexion">Se connecter</button>
+        </div>
+        <div id="message-connexion" class="message" hidden></div>
+      </form>
+    </section>
+
+    <section class="carte" id="bloc-import" hidden>
+      <div class="actions" style="margin: 0 0 1rem; justify-content: space-between;">
+        <span class="aide" id="admin-connecte"></span>
+        <button type="button" class="secondaire" id="bouton-deconnexion">Se déconnecter</button>
+      </div>
+      <h2>Importer un texte</h2>
+      <form id="form-import">
+        <div class="grille">
+          <div class="champ large">
+            <label for="fichier">Fichier PDF <span class="obligatoire">*</span></label>
+            <input type="file" id="fichier" name="fichier" accept="application/pdf,.pdf" required>
+            <span class="aide">Un PDF = un seul texte juridique. Le PDF doit contenir du texte (pas un scan).</span>
+          </div>
+          <div class="champ">
+            <label for="titre">Titre <span class="obligatoire">*</span></label>
+            <input type="text" id="titre" name="titre" maxlength="255" required placeholder="Code du travail">
+          </div>
+          <div class="champ">
+            <label for="type">Type <span class="obligatoire">*</span></label>
+            <select id="type" name="type" required>
+              <option value="code">Code</option>
+              <option value="loi">Loi</option>
+              <option value="decret">Décret</option>
+              <option value="texte_reglementaire">Texte réglementaire</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="numero">Numéro</label>
+            <input type="text" id="numero" name="numero" maxlength="50" placeholder="66-27">
+          </div>
+          <div class="champ">
+            <label for="date_publication">Date de publication</label>
+            <input type="date" id="date_publication" name="date_publication">
+          </div>
+          <div class="champ large">
+            <label for="source">Source</label>
+            <input type="text" id="source" name="source" maxlength="255"
+                   placeholder="NATLEX (OIT) - texte révisé au 15 juillet 1996">
+            <span class="aide">Indiquer la version du texte (date de mise à jour) : elle sera citée avec chaque article.</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="bouton-import">Importer</button>
+        </div>
+        <div id="message-import" class="message" hidden></div>
+      </form>
+    </section>
+
+    <section class="carte">
+      <h2>Documents importés</h2>
+      <div id="message-liste" class="message" hidden></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Titre</th>
+            <th>Type</th>
+            <th>Numéro</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="liste-documents">
+          <tr><td colspan="6" class="vide">Chargement…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/documents.js"></script>
+</body>
+</html>
