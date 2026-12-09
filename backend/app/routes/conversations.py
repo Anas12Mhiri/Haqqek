@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List
 
@@ -43,16 +43,17 @@ def _get_user_conversation(
 
 @router.get("/", response_model=List[ConversationResponse])
 def list_conversations(
+    q: str | None = Query(None, description="Recherche dans les titres"),
+    skip: int = Query(0, ge=0),
+    limit: int = Query(20, ge=1, le=100),
     current_user: Utilisateur = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Lister toutes les conversations de l'utilisateur connecté."""
-    return (
-        db.query(Conversation)
-        .filter(Conversation.utilisateur_id == current_user.id)
-        .order_by(Conversation.date_maj.desc())
-        .all()
-    )
+    """Lister les conversations de l'utilisateur connecté (recherche par titre + pagination)."""
+    requete = db.query(Conversation).filter(Conversation.utilisateur_id == current_user.id)
+    if q:
+        requete = requete.filter(Conversation.titre.ilike(f"%{q}%"))
+    return requete.order_by(Conversation.date_maj.desc()).offset(skip).limit(limit).all()
 
 
 @router.post("/", response_model=ConversationResponse, status_code=201)

@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from backend.app.database import get_db
@@ -60,6 +61,12 @@ def connexion(data: ConnexionRequest, db: Session = Depends(get_db)):
             detail="Compte désactivé",
         )
     return TokenResponse(access_token=create_access_token(user.id))
+
+
+@router.post("/token", response_model=TokenResponse, include_in_schema=False)
+def connexion_swagger(form: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    """Connexion par formulaire pour le bouton « Authorize » de Swagger (username = email)."""
+    return connexion(ConnexionRequest(email=form.username, mot_de_passe=form.password), db)
 
 
 # ──────────────────────────────────────────────
