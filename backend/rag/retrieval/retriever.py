@@ -7,10 +7,10 @@ from backend.app.models import Passage
 from backend.rag.embeddings.embedding_model import embed_question
 from backend.rag.vector_store import chroma_manager as vector_store
 
-# Calibré avec rag/scripts/calibrer_seuil.py sur le Code du travail (5 questions dans / 5 hors corpus) :
-# dans le corpus ≥ 0.860, hors corpus ≤ 0.843 (marge faible). Les questions en arabe (≈ 0.80)
-# sont refusées. À recalibrer après l'import d'autres textes (étape 7).
-SEUIL_PAR_DEFAUT = 0.85
+# Calibré avec rag/scripts/calibrer_seuil.py sur 5 textes (2 365 articles ; 14 questions dans / 7 hors
+# corpus, 2026-12-10) : dans le corpus ≥ 0.847, hors corpus ≤ 0.844 (marge très faible). Les questions
+# en arabe (≈ 0.80) sont refusées. À recalibrer après chaque import d'un nouveau texte.
+SEUIL_PAR_DEFAUT = 0.846
 
 
 def rechercher(db: Session, question: str, k: int = 5, seuil: float = SEUIL_PAR_DEFAUT) -> list[dict]:

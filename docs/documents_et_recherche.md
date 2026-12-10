@@ -159,7 +159,7 @@ Corps JSON :
 |---|---|---|
 | `question` | obligatoire | 1 à 1000 caractères |
 | `k` | `5` | nombre maximum de résultats, de 1 à 20 |
-| `seuil` | `0.85` | score minimum, de 0 à 1 |
+| `seuil` | `0.846` | score minimum, de 0 à 1 |
 
 ```json
 { "question": "Combien de jours de congé payé par an ?", "k": 2 }
@@ -170,7 +170,7 @@ Réponse :
 ```json
 {
   "question": "Combien de jours de congé payé par an ?",
-  "seuil": 0.85,
+  "seuil": 0.846,
   "nb_resultats": 2,
   "resultats": [
     {
@@ -193,7 +193,7 @@ Réponse :
 - **`resultats` vide = aucun article assez proche** : le chatbot doit refuser de répondre.
 
 ```json
-{ "question": "Comment préparer un couscous ?", "seuil": 0.85, "nb_resultats": 0, "resultats": [] }
+{ "question": "Comment préparer un couscous ?", "seuil": 0.846, "nb_resultats": 0, "resultats": [] }
 ```
 
 ## Pour le chatbot (Omar) : appeler la recherche en Python
@@ -203,7 +203,7 @@ Réponse :
 ```python
 from backend.rag.retrieval.retriever import rechercher
 
-resultats = rechercher(db, question)   # k=5, seuil=0.85 par défaut : ne pas les coder en dur
+resultats = rechercher(db, question)   # k=5, seuil=0.846 par défaut : ne pas les coder en dur
 if not resultats:
     ...  # refuser : « Je ne trouve pas de texte juridique pertinent pour cette question. »
 ```
@@ -253,7 +253,7 @@ Résultat attendu : `8 passed`. Les tests utilisent une base SQLite, un ChromaDB
 |---|---|
 | Articles abrogés | Écartés à l'import (entre crochets dans le PDF du Code du travail) : jamais cités |
 | Articles longs | Découpés en morceaux d'au plus 1500 caractères (limite du modèle : 512 tokens), **seulement dans ChromaDB** ; en base, l'article reste entier |
-| Seuil `0.85` | Calibré sur le Code du travail : questions du corpus ≥ 0.860, hors corpus ≤ 0.843. Marge faible : quelques erreurs restent possibles. À recalibrer après l'ajout d'autres textes |
+| Seuil `0.846` | Calibré sur 5 textes (2 365 articles) : questions du corpus ≥ 0.847, hors corpus ≤ 0.844. Marge très faible (0.003) : une question hors sujet peut passer, ou une bonne question être refusée. À recalibrer après chaque nouveau texte |
 | Questions en arabe | Le bon article est souvent trouvé, mais le score (≈ 0.80) reste sous le seuil : **refusées** (le corpus est en français) |
 | Recherche ChromaDB | Approximative par nature (HNSW) ; réglée à `ef_search=1000` pour être quasi exhaustive sur notre corpus |
 | Corpus actuel | Code du travail (loi n° 66-27), version révisée au 15 juillet 1996 : 478 articles en vigueur |
