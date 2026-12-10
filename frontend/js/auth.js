@@ -40,9 +40,11 @@ function requireAuth() {
 /**
  * If the user is already logged in, redirect to chat.
  */
-function redirectIfLoggedIn() {
+async function redirectIfLoggedIn() {
     if (getToken()) {
-        window.location.href = "/chat.html";
+    // Administrateur -> page Documents (F01) ; utilisateur -> chat
+    const profil = await fetchProfil().catch(() => null);
+    window.location.href = profil && profil.role === "admin" ? "/documents.html" : "/chat.html";
     }
 }
 

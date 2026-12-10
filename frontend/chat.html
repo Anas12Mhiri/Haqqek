@@ -20,6 +20,14 @@
             <ul class="conversation-list" id="conversation-list">
                 <!-- Filled dynamically -->
             </ul>
+            <div class="sidebar-footer" id="liens-admin" style="display: none">
+                <a class="btn btn-small btn-secondary" href="/documents.html">
+                    Documents
+                </a>
+                <a class="btn btn-small btn-secondary" href="/search.html">
+                    Recherche
+                </a>
+            </div>
             <div class="sidebar-footer">
                 <button class="btn btn-small btn-secondary" id="btn-profil">👤 Profil</button>
                 <button class="btn btn-small btn-danger" id="btn-logout">Déconnexion</button>
@@ -90,5 +98,10 @@
 
     <script src="/js/auth.js"></script>
     <script src="/js/chat.js"></script>
+    <script>
+        fetchProfil().then((p) => {
+            if (p && p.role === "admin") document.getElementById("liens-admin").style.display = "";
+            }).catch(()=>{});
+    </script>
 </body>
 </html>
