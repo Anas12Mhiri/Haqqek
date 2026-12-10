@@ -14,7 +14,11 @@ async function charger() {
     document.getElementById("article").textContent = libelle;
     const lien = document.getElementById("lien-document");
     lien.textContent = p.document_titre;
-    lien.href = `document.html?id=${p.document_id}`;
+    // Pages admin (Documents, Recherche, fiche du document) : liens montrés seulement à l'administrateur.
+    if (await estAdministrateur()) {
+      lien.href = `document.html?id=${p.document_id}`;
+      document.querySelectorAll("[data-admin]").forEach((el) => (el.hidden = false));
+    }
     document.getElementById("date").textContent = formaterDate(p.document_date);
     document.getElementById("source").textContent = p.document_source || "—";
     document.getElementById("page").textContent = p.page ?? "—";

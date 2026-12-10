@@ -12,6 +12,17 @@ function entetesAuth() {
   return jeton ? { Authorization: "Bearer " + jeton } : {};
 }
 
+// Vrai si l'utilisateur connecté est administrateur (profil F05 d'Anas).
+async function estAdministrateur() {
+  if (!localStorage.getItem(CLE_JETON)) return false;
+  try {
+    const profil = await appelApi("/api/auth/profil");
+    return profil.role === "admin";
+  } catch {
+    return false;
+  }
+}
+
 // Appelle l'API et renvoie le JSON. En cas d'erreur, lève une Error avec un message lisible.
 async function appelApi(chemin, options = {}) {
   let reponse;
